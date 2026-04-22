@@ -5,10 +5,13 @@ from datetime import datetime, date
 from googleapiclient.http import MediaIoBaseDownload
 import io
 from pandasql import sqldf 
+from dotenv import load_dotenv
+
+load_dotenv()
 
 SCOPES = ['https://www.googleapis.com/auth/drive']
-SERVICE_ACCOUNT_FILE = r'C:\Users\AhmadAizudeen\OneDrive - The SOUTH-EAST ASIAN CENTRAL BANKS (SEACEN) RESEARCH AND TRAINING\Desktop\NLP Project\Data\service_account.json'
-PARENT_FOLDER_ID = "1Bi5-If_g5MmDKCpMNSuVRRDUOLeiw3pQ"
+SERVICE_ACCOUNT_FILE = os.getenv("JSON_PATH")
+PARENT_FOLDER_ID = os.getenv("PATH_ID")
 
 def authenticate():
     creds = service_account.Credentials.from_service_account_file(SERVICE_ACCOUNT_FILE, scopes=SCOPES)
